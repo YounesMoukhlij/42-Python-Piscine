@@ -6,6 +6,7 @@ def load(path: str) -> pd.DataFrame | None:
     Load a CSV file and return a dataset with its dimensions.
     Returns None if the path is bad or format is invalid.
     """
+
     try:
         data = pd.read_csv(path)
         print(f"Loading dataset of dimensions {data.shape}")

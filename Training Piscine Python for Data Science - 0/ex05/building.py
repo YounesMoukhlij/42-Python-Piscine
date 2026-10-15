@@ -38,7 +38,7 @@ def Count_Specials(string: str):
     for x in string:
         if x == " " or x == "\n":
             space_counter += 1
-        elif x == "," or x == "." or x == ":" or x == ";":
+        elif x.isdigit() is False and x.isalpha() is False:
             punctuation_counter += 1
     print(f"{punctuation_counter} punctuation marks")
     print(f"{space_counter} spaces")

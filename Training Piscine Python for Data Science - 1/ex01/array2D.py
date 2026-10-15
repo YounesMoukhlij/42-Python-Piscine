@@ -34,15 +34,8 @@ def slice_me(family: list, start: int, end: int) -> list:
         for i, item in enumerate(family):
             if len(item) != first_length:
                 raise ValueError("Error: The inner lists must have same size")
-        # Convert to numpy array
         array = np.array(family)
-        # Slice the array
         sliced = array[start:end]
-        # Print shapes
-        print("My shape is :", array.shape)
-        print("My new shape is :", sliced.shape)
-
-        # Convert back to list and return
         return sliced.tolist()
 
     except (TypeError, ValueError) as e:

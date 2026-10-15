@@ -16,7 +16,7 @@ class Student:
     active: bool = True
     login: str = field(init=False)
     id: str = field(init=False)
-    
+
     def __post_init__(self):
         """Initialize login and id after dataclass initialization"""
         self.login = f"{self.name}.{self.surname}"

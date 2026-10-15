@@ -7,10 +7,9 @@ if (len(sys.argv) > 2):
     exit()
 
 for i in sys.argv[1]:
-
-
     if i == '-':
         if i == '-' and len(sys.argv[1]) == 1:
+            print("AssertionError: argument is not an integer")
             exit()
         continue
     elif i.isdigit() is False:

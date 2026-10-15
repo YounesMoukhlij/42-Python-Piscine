@@ -8,16 +8,14 @@ def callLimit(limit: int):
     Returns:
         A decorator function that wraps the target function
     """
-    def decorator(func):
-        count = [0]
-        
-        def limit_function(*args, **kwargs):
-            if count[0] < limit:
-                count[0] += 1
-                return func(*args, **kwargs)
+    count = 0
+    def callLimiter(function):
+        def limit_function(*args: any, **kwargs: any):
+            nonlocal count
+            if count < limit:
+                count += 1
+                return function(*args, **kwargs)
             else:
-                print(f"Error: <function {func.__name__} at {hex(id(func))}> call too many times")
-        
+                print(f"Error: <functiontion {function.__name__} at {hex(id(function))}> called too many times")
         return limit_function
-    
-    return decorator
+    return callLimiter

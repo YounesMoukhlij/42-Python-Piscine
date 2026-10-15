@@ -65,3 +65,10 @@ def ft_statistics(*args, **kwargs) -> None:
 
     except Exception:
         print("ERROR")
+
+
+def main() -> None:
+    ft_statistics()
+
+if __name__ == "__main__":
+    main()

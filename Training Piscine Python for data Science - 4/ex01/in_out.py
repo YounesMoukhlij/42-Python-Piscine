@@ -13,9 +13,10 @@ def outer(x: int | float, function) -> object:
     Returns an object (closure) that when called returns the result 
     of the function applied to an incrementing counter starting at x
     """
-    count = [x]
+    count = x
     def inner() -> float:
-        result = function(count[0])
-        count[0] += 1
+        nonlocal count
+        result = function(count)
+        count = result
         return result
     return inner
