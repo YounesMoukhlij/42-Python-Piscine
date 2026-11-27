@@ -4,6 +4,14 @@ A sample test package.
 
 ## Install
 
+Build the package from the project directory:
+
+```
+python -m build
+```
+
+Then install either generated distribution:
+
 ```
 pip install ./dist/ft_package-0.0.1.tar.gz
 ```
