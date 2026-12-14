@@ -32,8 +32,9 @@ def ft_green(array: np.array) -> np.array:
     Uses: -
     """
     green_filter = array.copy()
-    green_filter[:, :, 0] = green_filter[:, :, 0] - green_filter[:, :, 0]  # Remove red
-    green_filter[:, :, 2] = green_filter[:, :, 2] - green_filter[:, :, 2]  # Remove blue
+    # Remove red and blue
+    green_filter[:, :, 0] = green_filter[:, :, 0] - green_filter[:, :, 0]
+    green_filter[:, :, 2] = green_filter[:, :, 2] - green_filter[:, :, 2]
     print(green_filter)
     return green_filter
 

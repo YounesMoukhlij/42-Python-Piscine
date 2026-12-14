@@ -1,11 +1,11 @@
 def ft_statistics(*args, **kwargs) -> None:
     """
-    Calculate statistics (mean, median, quartile, std, var) from a list of numbers
+    Calculate statistics (mean, median, quartile, std, var) of numbers
 
     Args:
         *args: Variable number of numeric values
-        **kwargs: Keyword arguments where values specify which statistics to calculate
-                 ('mean', 'median', 'quartile', 'std', 'var')
+        **kwargs: Keyword arguments whose values are the statistics to
+                  calculate ('mean', 'median', 'quartile', 'std', 'var')
     """
     try:
         # Convert args to a sorted list
@@ -69,6 +69,7 @@ def ft_statistics(*args, **kwargs) -> None:
 
 def main() -> None:
     ft_statistics()
+
 
 if __name__ == "__main__":
     main()

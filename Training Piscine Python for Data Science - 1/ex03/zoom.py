@@ -19,7 +19,7 @@ def main():
         print(f"The shape of image is: {img.shape}")
         print(img)
 
-        # Zoom/slice the image (400x400 pixel region starting at [100:500, 450:850])
+        # Zoom/slice the image (400x400 region at [100:500, 450:850])
         # This creates a zoomed version
         zoomed = img[100:500, 450:850]
 
@@ -42,7 +42,7 @@ def main():
         ax2.set_ylabel("Y axis")
 
         # plt.tight_layout()
-        arr = np.array([0, 1 ,2])
+        arr = np.array([0, 1, 2])
         plt.plot(arr)
         plt.show()
 

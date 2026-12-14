@@ -31,7 +31,8 @@ def main():
 
     # Create scatter plot
     plt.figure(figsize=(12, 6))
-    plt.scatter(data_1900['gdp'], data_1900['life_expectancy'], alpha=0.6, s=100, color='steelblue')
+    plt.scatter(data_1900['gdp'], data_1900['life_expectancy'],
+                alpha=0.6, s=100, color='steelblue')
 
     # Add title and labels
     plt.title(year, fontsize=16, fontweight='bold')

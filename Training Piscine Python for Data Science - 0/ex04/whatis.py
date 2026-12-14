@@ -22,6 +22,3 @@ if n % 2 == 0:
     print("I'm Even.")
 elif n % 2 != 0:
     print("I'm Odd.")
-
-
-

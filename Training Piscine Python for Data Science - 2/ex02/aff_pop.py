@@ -1,4 +1,3 @@
-import pandas as pd
 import matplotlib.pyplot as plt
 from load_csv import load
 
@@ -25,7 +24,8 @@ def main():
     france_row = france.iloc[0]
     belgium_pop = [belgium_row[str(y)] for y in years]
     france_pop = [france_row[str(y)] for y in years]
-    # Convert population values (remove 'M' and 'k' suffixes and convert to numbers)
+
+    # Convert population values ('B', 'M', 'k' suffixes) to numbers
     def convert_population(pop_str):
         if isinstance(pop_str, (int, float)):
             return pop_str
@@ -38,12 +38,15 @@ def main():
             return float(pop_str.replace('k', '')) * 1e3
         else:
             return float(pop_str)
+
     belgium_pop = [convert_population(p) for p in belgium_pop]
     france_pop = [convert_population(p) for p in france_pop]
     # Create the plot
     plt.figure(figsize=(12, 6))
-    plt.plot(years, belgium_pop, label='Belgium', linewidth=2, color='steelblue')
-    plt.plot(years, france_pop, label='France', linewidth=2, color='darkgreen')
+    plt.plot(years, belgium_pop, label='Belgium', linewidth=2,
+             color='steelblue')
+    plt.plot(years, france_pop, label='France', linewidth=2,
+             color='darkgreen')
     # Add title and labels
     plt.title('Population Projections', fontsize=14, fontweight='bold')
     plt.xlabel('Year', fontsize=12)
@@ -52,7 +55,8 @@ def main():
     plt.legend(loc='upper left', fontsize=11)
     # Format y-axis to show values in millions
     ax = plt.gca()
-    ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda x, p: f'{int(x/1e6)}M'))
+    ax.yaxis.set_major_formatter(
+        plt.FuncFormatter(lambda x, p: f'{int(x/1e6)}M'))
     plt.grid(True, alpha=0.3)
     plt.tight_layout()
     plt.show()

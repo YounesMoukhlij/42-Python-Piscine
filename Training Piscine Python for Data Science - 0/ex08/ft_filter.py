@@ -1,14 +1,7 @@
-
-# def isEven(n):
-#     if n % 2 == 0:
-#         return True
-#     else:
-#         return False
-
-
 def ft_filter(function_to_apply, iterable):
-    """Return an iterator yielding those items of iterable for which function(item)
-is true. If function is None, return the items that are true."""
+    ("Return an iterator yielding those items of iterable for which "
+     "function(item)\nis true. If function is None, return the items "
+     "that are true.")
 
     for item in iterable:
         if function_to_apply is None:
