@@ -1,4 +1,0 @@
-count_in_list
-multiplication
-odd_even
-sum
