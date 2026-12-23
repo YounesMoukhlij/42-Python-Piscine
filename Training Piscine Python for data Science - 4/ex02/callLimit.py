@@ -1,23 +1,20 @@
+from typing import Any
+
+
 def callLimit(limit: int):
-    """
-    Decorator that limits the number of times a function can be called
-
-    Args:
-        limit: Maximum number of times the function can be called
-
-    Returns:
-        A decorator function that wraps the target function
-    """
+    """Return a decorator that lets a function run at most limit times."""
     count = 0
 
     def callLimiter(function):
-        def limit_function(*args: any, **kwargs: any):
+        """Wrap function so that it is blocked above the call limit."""
+        def limit_function(*args: Any, **kwds: Any):
+            """Call function if the limit is not reached, else print
+            an error."""
             nonlocal count
-            if count < limit:
-                count += 1
-                return function(*args, **kwargs)
-            else:
-                print(f"Error: <functiontion {function.__name__} at "
-                      f"{hex(id(function))}> called too many times")
+            if count >= limit:
+                print(f"Error: {function} called too many times")
+                return None
+            count += 1
+            return function(*args, **kwds)
         return limit_function
     return callLimiter

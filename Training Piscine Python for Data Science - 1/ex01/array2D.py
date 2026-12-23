@@ -2,42 +2,25 @@ import numpy as np
 
 
 def slice_me(family: list, start: int, end: int) -> list:
-    """
-    Takes a 2D array, prints its shape, and returns a truncated version.
+    """Print the shape of a 2D array, slice its rows from start to end,
+    print the new shape and return the sliced array as a list.
 
-    Args:
-        family: A 2D list (array)
-        start: Starting index for slicing
-        end: Ending index for slicing
-
-    Returns:
-        A truncated version of the array using slicing
-
-    Raises:
-        TypeError: If family is not a list or elements are not lists
-        ValueError: If inner lists have different sizes
+    Return None (after printing an error) if the input is invalid.
     """
     try:
-        # Check if family is a list
-        if not isinstance(family, list):
-            raise TypeError("Error: family must be a list")
-        # Check if family is empty
-        if len(family) == 0:
-            raise ValueError("Error: family list cannot be empty")
-        # Check if all elements are lists
-        for item in family:
-            if not isinstance(item, list):
-                raise TypeError("Error: all elements in family must be lists")
-
-        # Check if all inner lists have the same size
-        first_length = len(family[0])
-        for i, item in enumerate(family):
-            if len(item) != first_length:
-                raise ValueError("Error: The inner lists must have same size")
+        if not isinstance(family, list) or len(family) == 0:
+            raise TypeError("family must be a non-empty list")
+        if not all(isinstance(row, list) for row in family):
+            raise TypeError("family must be a list of lists")
+        if any(len(row) != len(family[0]) for row in family):
+            raise ValueError("all rows of family must have the same size")
+        if not isinstance(start, int) or not isinstance(end, int):
+            raise TypeError("start and end must be integers")
         array = np.array(family)
+        print(f"My shape is : {array.shape}")
         sliced = array[start:end]
+        print(f"My new shape is : {sliced.shape}")
         return sliced.tolist()
-
-    except (TypeError, ValueError) as e:
-        print(str(e))
+    except (TypeError, ValueError) as error:
+        print(f"{type(error).__name__}: {error}")
         return None

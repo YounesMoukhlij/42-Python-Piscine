@@ -1,4 +1,3 @@
-def odd_even(a: float) -> bool:
-    if a % 2:
-        return True
-    return False
+def odd_even(a: int) -> bool:
+    """Return True if a is odd, False if it is even."""
+    return a % 2 != 0

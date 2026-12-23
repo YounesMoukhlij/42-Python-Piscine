@@ -1,10 +1,11 @@
-from src import sum
-from src import odd_even
-from src import count_in_list
-from src import multiplication
+from ft_package import count_in_list
 
 
-print(sum(1, 8))
-print(odd_even(8))
-print(multiplication(0, 8))
-print(count_in_list([1, 2, 2, 4], 2))
+def main() -> None:
+    """Check the package works as the subject shows."""
+    print(count_in_list(["toto", "tata", "toto"], "toto"))  # output: 2
+    print(count_in_list(["toto", "tata", "toto"], "tutu"))  # output: 0
+
+
+if __name__ == "__main__":
+    main()

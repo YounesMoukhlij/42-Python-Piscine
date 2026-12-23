@@ -1,75 +1,48 @@
-def ft_statistics(*args, **kwargs) -> None:
-    """
-    Calculate statistics (mean, median, quartile, std, var) of numbers
+from typing import Any
 
-    Args:
-        *args: Variable number of numeric values
-        **kwargs: Keyword arguments whose values are the statistics to
-                  calculate ('mean', 'median', 'quartile', 'std', 'var')
-    """
-    try:
-        # Convert args to a sorted list
-        data = sorted(list(args))
 
-        # If no data, print ERROR for all requested statistics
+def mean(data: list) -> float:
+    """Return the mean of a non-empty list of numbers."""
+    return sum(data) / len(data)
+
+
+def median(data: list) -> float:
+    """Return the median of a non-empty sorted list of numbers."""
+    middle = len(data) // 2
+    if len(data) % 2:
+        return data[middle]
+    return (data[middle - 1] + data[middle]) / 2
+
+
+def quartile(data: list) -> list:
+    """Return the first and third quartiles of a non-empty sorted list."""
+    return [float(data[len(data) // 4]), float(data[len(data) * 3 // 4])]
+
+
+def var(data: list) -> float:
+    """Return the variance of a non-empty list of numbers."""
+    average = mean(data)
+    return sum((x - average) ** 2 for x in data) / len(data)
+
+
+def std(data: list) -> float:
+    """Return the standard deviation of a non-empty list of numbers."""
+    return var(data) ** 0.5
+
+
+def ft_statistics(*args: Any, **kwargs: Any) -> None:
+    """Print the statistics named in kwargs (mean, median, quartile,
+    std, var) of the numbers given in args. Print ERROR for each
+    requested statistic that cannot be computed."""
+    operations = {"mean": mean, "median": median, "quartile": quartile,
+                  "std": std, "var": var}
+    valid = all(isinstance(x, (int, float)) and not isinstance(x, bool)
+                for x in args)
+    data = sorted(args) if valid else []
+    for name in kwargs.values():
+        if name not in operations:
+            continue
         if not data:
-            for key, value in kwargs.items():
-                if value in ['mean', 'median', 'quartile', 'std', 'var']:
-                    print("ERROR")
-            return
-
-        # Calculate statistics as needed
-        for key, stat_name in kwargs.items():
-            try:
-                if stat_name == "mean":
-                    mean = sum(data) / len(data)
-                    print(f"Mean : {mean}")
-
-                elif stat_name == "median":
-                    n = len(data)
-                    if n % 2 == 0:
-                        median = (data[n // 2 - 1] + data[n // 2]) / 2
-                    else:
-                        median = data[n // 2]
-                    print(f"Median : {median}")
-
-                elif stat_name == "quartile":
-                    n = len(data)
-                    # 25th percentile (Q1) - using index method
-                    q1_index = int(n * 0.25)
-                    if q1_index >= len(data):
-                        q1_index = len(data) - 1
-                    q1 = float(data[q1_index])
-
-                    # 75th percentile (Q3) - using index method
-                    q3_index = int(n * 0.75)
-                    if q3_index >= len(data):
-                        q3_index = len(data) - 1
-                    q3 = float(data[q3_index])
-
-                    print(f"Quartile : [{q1}, {q3}]")
-
-                elif stat_name == "std":
-                    mean = sum(data) / len(data)
-                    variance = sum((x - mean) ** 2 for x in data) / len(data)
-                    std = variance ** 0.5
-                    print(f"Std : {std}")
-
-                elif stat_name == "var":
-                    mean = sum(data) / len(data)
-                    variance = sum((x - mean) ** 2 for x in data) / len(data)
-                    print(f"Var : {variance}")
-
-            except Exception:
-                print("ERROR")
-
-    except Exception:
-        print("ERROR")
-
-
-def main() -> None:
-    ft_statistics()
-
-
-if __name__ == "__main__":
-    main()
+            print("ERROR")
+        else:
+            print(f"{name} : {operations[name](data)}")

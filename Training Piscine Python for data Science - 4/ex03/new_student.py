@@ -4,13 +4,13 @@ from dataclasses import dataclass, field
 
 
 def generate_id() -> str:
-    """Generate a random 10-character ID"""
-    return "".join(random.choices(string.ascii_lowercase, k=10))
+    """Return a random id of 15 lowercase letters."""
+    return "".join(random.choices(string.ascii_lowercase, k=15))
 
 
 @dataclass
 class Student:
-    """Student dataclass with name, surname, and auto-generated login and id"""
+    """A student, with a login and an id generated automatically."""
     name: str
     surname: str
     active: bool = True
@@ -18,6 +18,6 @@ class Student:
     id: str = field(init=False)
 
     def __post_init__(self):
-        """Initialize login and id after dataclass initialization"""
-        self.login = f"{self.name}.{self.surname}"
+        """Build the login and generate the id of the student."""
+        self.login = self.name[:1].upper() + self.surname
         self.id = generate_id()

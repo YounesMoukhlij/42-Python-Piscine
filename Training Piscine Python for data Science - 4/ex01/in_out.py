@@ -1,24 +1,22 @@
 def square(x: int | float) -> int | float:
-    """Return the square of x"""
+    """Return the square of x."""
     return x * x
 
 
 def pow(x: int | float) -> int | float:
-    """Return x raised to the power of x"""
+    """Return x raised to the power of itself."""
     return x ** x
 
 
 def outer(x: int | float, function) -> object:
-    """
-    Returns an object (closure) that when called returns the result
-    of the function applied to an incrementing counter starting at x
-    """
-    count = x
+    """Return a function that, on each call, applies function to the
+    previous result (starting from x) and returns the new result."""
+    count = 0
 
     def inner() -> float:
-        nonlocal count
-        print(f"Current count: {count}")
-        result = function(count)
-        count = result
-        return result
+        """Apply function to the last result and return it."""
+        nonlocal count, x
+        x = function(x)
+        count += 1
+        return x
     return inner

@@ -1,42 +1,23 @@
 import sys
 
 
-def parse() -> list:
-    """
-    Validates arguments and returns the list of words if valid, else None.
-    Requirements:
-    - 2 arguments.
-    - arg 1: No special characters (only alnum + space).
-    - arg 2: Integer.
-    """
-
-    if len(sys.argv) != 3:
-        return None
-    S = sys.argv[1]
-    for c in S:
-        if not c.isalnum() and not c.isspace():
-            return None
-    if not sys.argv[2].isdigit():
-        return None
-    return S.split()
-
-
-def main() -> list:
-    """
-    Main function that filters words longer than N characters.
-    Uses list comprehension and lambda as required.
-    """
-
-    splitedSentence = parse()
-    if splitedSentence is None:
-        print("AssertionError: the arguments are bad")
-        return None
-    N = int(sys.argv[2])
-    result = [word for word in splitedSentence if len(word) > N]
-    return result
+def main() -> None:
+    """Print the words of S that are longer than N characters."""
+    try:
+        if len(sys.argv) != 3:
+            raise AssertionError("the arguments are bad")
+        text = sys.argv[1]
+        try:
+            n = int(sys.argv[2])
+        except ValueError:
+            raise AssertionError("the arguments are bad")
+        if not all(c.isalnum() or c == " " for c in text):
+            raise AssertionError("the arguments are bad")
+        words = [word for word in text.split(" ") if word]
+        print(list(filter(lambda word: len(word) > n, words)))
+    except AssertionError as error:
+        print(f"AssertionError: {error}")
 
 
 if __name__ == "__main__":
-    result = main()
-    if result is not None:
-        print(result)
+    main()
